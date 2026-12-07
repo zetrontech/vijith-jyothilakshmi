@@ -270,7 +270,7 @@ let N = (a) => Math.round(100 * a) / 100,
 @keyframes aa-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
 
 /* RSVP */
-.aa-lbl{font-family:${j};font-weight:500;font-size:${w(2.35)};letter-spacing:.34em;padding-left:.34em;text-transform:uppercase;color:${x};margin:0 0 ${w(1.2)}}
+.aa-lbl{font-family:${j};font-weight:600;font-size:${w(3.1)};letter-spacing:.22em;padding-left:.22em;text-transform:uppercase;color:${x};margin:0 0 ${w(1.2)}}
 .aa-input{width:100%;border:0;border-bottom:1px solid rgba(160,124,69,.7);background:transparent;text-align:center;font-family:${j};font-weight:500;font-size:max(16px,${w(4.6)});color:${u};padding:${w(1.2)} 0;outline:none;border-radius:0;transition:border-color .25s}
 .aa-input::placeholder{color:rgba(107,86,70,.55);font-style:italic;font-weight:400}
 .aa-input:focus{border-bottom-color:${x}}
@@ -306,7 +306,7 @@ function B({
   track: t = 0.36,
   color: i = u,
   delay: r = 0,
-  weight: s = 500,
+  weight: s = 600,
   style: o,
 }) {
   return (0, n.jsx)('p', {
@@ -315,9 +315,9 @@ function B({
       ...$(r),
       fontFamily: j,
       fontWeight: s,
-      fontSize: w(e),
-      letterSpacing: `${t}em`,
-      paddingLeft: `${t}em`,
+      fontSize: w(e < 4 ? 1.28 * e : e),
+      letterSpacing: `${Math.min(t, 0.22)}em`,
+      paddingLeft: `${Math.min(t, 0.22)}em`,
       textTransform: 'uppercase',
       color: i,
       margin: 0,
@@ -1425,8 +1425,8 @@ function al() {
               style: {
                 fontFamily: j,
                 fontWeight: 500,
-                fontSize: w(1.95),
-                letterSpacing: '.3em',
+                fontSize: w(2.5),
+                letterSpacing: '.16em',
                 paddingLeft: '.3em',
                 textTransform: 'uppercase',
                 color: x,
@@ -1949,7 +1949,7 @@ export default function () {
         let a = document.body.scrollTop || document.documentElement.scrollTop || window.scrollY
         !e &&
           a < 40 &&
-          document.getElementById('aa-date')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+          document.getElementById('aa-family')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
       }, 8500)
       return () => {
         ;(clearTimeout(r), i.forEach((a) => window.removeEventListener(a, t, { capture: !0 })))
@@ -2010,6 +2010,46 @@ export default function () {
                     style: { marginTop: w(0.8) },
                     children: 'Wedding',
                   }),
+                ],
+              }),
+            }),
+            (0, n.jsx)(q, {
+              id: 'aa-family',
+              art: p.floral,
+              label: 'With blessings and love',
+              children: (0, n.jsxs)(J, {
+                top: 17,
+                bottom: 24,
+                wash: !0,
+                children: [
+                  (0, n.jsx)(B, { size: 3, track: 0.5, delay: 0.2, children: 'With the Blessings of' }),
+                  (0, n.jsx)(X, { size: 8.8, delay: 0.5, children: 'Our Parents' }),
+                  (0, n.jsx)(G, { w: 16, delay: 1.6, gap: 2.8 }),
+                  [
+                    ['Bride’s Parents', 'Babu P.K', 'Sajini Babu', 1.9, 'Palackal, Chembalam P.O., Idukki'],
+                    ['Groom’s Parents', 'Vijayanandan K.K', 'Sreeja K.V', 3.2, 'Sreevijayam, Kadambur, Kannur'],
+                  ].map(([a, e, t, i, ad], r) =>
+                    (0, n.jsxs)(
+                      'div',
+                      {
+                        style: { marginTop: r ? w(3.6) : 0 },
+                        children: [
+                          (0, n.jsx)(B, { size: 2.5, track: 0.42, color: x, delay: i, children: a }),
+                          (0, n.jsx)(H, {
+                            text: `${e} & ${t}`,
+                            size: 5.1,
+                            caps: !1,
+                            track: 0,
+                            delay: i + 0.3,
+                            step: 0.035,
+                            style: { margin: `${w(0.9)} 0 0`, lineHeight: 1.3 },
+                          }),
+                          (0, n.jsx)(O, { size: 4, delay: i + 1, style: { marginTop: w(0.4) }, children: ad }),
+                        ],
+                      },
+                      a,
+                    ),
+                  ),
                 ],
               }),
             }),
@@ -2142,60 +2182,28 @@ export default function () {
               }),
             }),
             (0, n.jsx)(q, {
-              id: 'aa-family',
+              id: 'aa-siblings',
               art: p.floral,
-              label: 'With blessings and love',
+              label: 'Sharing the happiness',
               children: (0, n.jsxs)(J, {
-                top: 17,
+                top: 22,
                 bottom: 24,
                 wash: !0,
                 children: [
-                  (0, n.jsx)(B, { size: 3, track: 0.5, delay: 0.2, children: 'With' }),
-                  (0, n.jsx)(X, { size: 8.8, delay: 0.5, children: 'Blessings and Love' }),
-                  (0, n.jsx)(G, { w: 16, delay: 1.6, gap: 2.8 }),
-                  [
-                    ['Groom’s Parents', 'Vijayanandan K.K', 'Sreeja K.V', 1.9],
-                    ['Bride’s Parents', 'Babu P.K', 'Sajini Babu', 3.2],
-                  ].map(([a, e, t, i], r) =>
-                    (0, n.jsxs)(
-                      'div',
-                      {
-                        style: { marginTop: r ? w(3.6) : 0 },
-                        children: [
-                          (0, n.jsx)(B, { size: 2.5, track: 0.42, color: x, delay: i, children: a }),
-                          (0, n.jsx)(H, {
-                            text: `${e} & ${t}`,
-                            size: 5.1,
-                            caps: !1,
-                            track: 0,
-                            delay: i + 0.3,
-                            step: 0.035,
-                            style: { margin: `${w(0.9)} 0 0`, lineHeight: 1.3 },
-                          }),
-                        ],
-                      },
-                      a,
-                    ),
-                  ),
-                  (0, n.jsx)(G, { w: 10, delay: 4.6, gap: 3 }),
-                  (0, n.jsx)(B, {
-                    size: 2.5,
-                    track: 0.42,
-                    color: x,
-                    delay: 4.8,
-                    children: 'Sharing the Happiness',
-                  }),
+                  (0, n.jsx)(B, { size: 3, track: 0.5, delay: 0.2, children: 'Sharing the' }),
+                  (0, n.jsx)(X, { size: 9.4, delay: 0.5, children: 'Happiness' }),
+                  (0, n.jsx)(G, { w: 16, delay: 1.4, gap: 3 }),
                   ['Adhersh Babu', 'Vijual V Anand', 'Vithul V Anand'].map((a, e) =>
                     (0, n.jsx)(
                       H,
                       {
                         text: a,
-                        size: 4.4,
+                        size: 5.4,
                         caps: !1,
                         track: 0,
-                        delay: 5.1 + 0.5 * e,
+                        delay: 1.7 + 0.5 * e,
                         step: 0.035,
-                        style: { margin: `${w(e ? 0.2 : 1)} 0 0`, lineHeight: 1.4 },
+                        style: { margin: `${w(e ? 0.8 : 0)} 0 0`, lineHeight: 1.4 },
                       },
                       a,
                     ),
@@ -2239,8 +2247,8 @@ export default function () {
               flip: 'y',
               label: 'With love',
               children: (0, n.jsxs)(J, {
-                top: 24,
-                bottom: 24,
+                top: 17,
+                bottom: 14,
                 wash: !0,
                 children: [
                   (0, n.jsx)(af, { delay: 0.2 }),
@@ -2265,16 +2273,28 @@ export default function () {
                     style: { marginTop: w(1.2) },
                     children: '20 · 01 · 2027',
                   }),
-                  (0, n.jsxs)(B, {
-                    size: 2.2,
-                    track: 0.3,
-                    color: y,
-                    delay: 3.4,
-                    style: { marginTop: w(4.2), lineHeight: 1.9 },
+                  (0, n.jsxs)('div', {
+                    className: 'aa-r',
+                    style: {
+                      ...$(3.4),
+                      marginTop: w(4.4),
+                      width: w(80),
+                      padding: `${w(3)} ${w(2)}`,
+                      border: `1px solid ${b}`,
+                      outline: `1px solid rgba(179,141,85,.45)`,
+                      outlineOffset: w(1),
+                      borderRadius: w(3),
+                      background: 'rgba(255,250,244,.9)',
+                      boxShadow: '0 10px 26px rgba(184,103,126,.18)',
+                      fontFamily: j,
+                      color: u,
+                      lineHeight: 1.4,
+                    },
                     children: [
-                      'Reception · Saturday, 23 January 2027',
-                      (0, n.jsx)('br', {}),
-                      '5:00 PM · at the Groom’s Residence',
+                      (0, n.jsx)('p', { style: { margin: 0, fontFamily: k, fontSize: w(10), color: rose, lineHeight: 1.15 }, children: 'Reception' }),
+                      (0, n.jsx)('p', { style: { margin: `${w(1)} 0 0`, fontWeight: 700, fontSize: w(4.8) }, children: 'Saturday, 23 January 2027' }),
+                      (0, n.jsx)('p', { style: { margin: 0, fontWeight: 600, fontSize: w(4.6) }, children: '5:00 PM' }),
+                      (0, n.jsx)('p', { style: { margin: `${w(0.4)} 0 0`, fontWeight: 600, fontSize: w(4), color: y }, children: 'at the Groom’s Residence, Kannur' }),
                     ],
                   }),
                 ],
